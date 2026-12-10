@@ -1,3 +1,4 @@
+
 name: Playwright Tests
 
 on:
@@ -26,6 +27,17 @@ jobs:
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+
+      - name: Verify API URL configuration
+        env:
+          TOOLSHOP_API_URL: ${{ vars.TOOLSHOP_API_URL }}
+        run: |
+          if [ -z "$TOOLSHOP_API_URL" ]; then
+            echo "ERROR: TOOLSHOP_API_URL is not available"
+            exit 1
+          else
+            echo "SUCCESS: TOOLSHOP_API_URL is available"
+          fi
 
       - name: Run Playwright tests
         env:
