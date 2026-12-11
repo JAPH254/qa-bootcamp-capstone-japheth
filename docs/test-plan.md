@@ -142,7 +142,6 @@ No products were displayed.
 **Defect Reference:** None. No defect identified.
 
 **Evidence:** `docs/evidence/TS-03-nonexistent-product-search.png`
-![alt text](image.png)
 | TS-04 | Submit an empty search. | Search for a product, clear the search input and submit again. | The full product catalogue is displayed. | Product Owner's answers | UI + API | No – manual initially |
 | TS-05 | Search with leading and trailing spaces. | Enter a valid search term with spaces before and after it. | Spaces are ignored and the same matching products are returned as for the trimmed term. | Product Owner's answers | UI + API | No – manual initially |
 | TS-06 | Search using special characters. | Enter a search term containing special characters and submit. | Characters are treated as plain text; the application does not break or produce an unintended error. | Product Owner's answers | UI | No – manual initially |
