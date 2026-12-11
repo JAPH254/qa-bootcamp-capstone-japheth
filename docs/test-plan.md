@@ -7,6 +7,7 @@ This test plan covers the product catalogue search, filtering and sorting functi
 The following behaviours will be tested:
 
 ### Product search
+
 - Search products by name.
 - Match part of a product name anywhere in the name.
 - Treat search as case-insensitive.
@@ -16,24 +17,29 @@ The following behaviours will be tested:
 - Display a clear message when no products match.
 
 ### Category filtering
+
 - Filter products by category.
 - Verify that returned products belong to the selected category.
 
 ### Price filtering
+
 - Filter products using a minimum and maximum price.
 - Include products priced exactly at either boundary.
 - Check how invalid price ranges are handled.
 
 ### Combined filters
+
 - Apply search, category and price filters together.
 - Verify that all active filters are respected.
 
 ### Sorting
+
 - Sort by product name in ascending and descending order.
 - Sort by price in ascending and descending order.
 - Verify sorting applies across all matching results, not only the currently visible page.
 
 ### Results and performance
+
 - Verify the displayed product count.
 - Verify the no-results message.
 - Check that search and filtering respond within approximately two seconds under normal conditions.
@@ -57,44 +63,44 @@ The following areas are outside this test plan or are not included in the curren
 
 The following table distinguishes confirmed requirements from unresolved assumptions.
 
-| Area | Requirement, clarification or assumption | Source |
-|---|---|---|
-| Search matching | Search is case-insensitive and matches a substring anywhere in the product name. | Product Owner's answers |
-| Empty search | Submitting an empty search displays the full product catalogue. | Product Owner's answers |
-| Search spaces | Leading and trailing spaces are ignored. | Product Owner's answers |
-| Special characters | Special characters are treated as plain text and must not break the application. | Product Owner's answers |
-| Search input retention | Whether the submitted search term remains visible in the input has not been specified. It will be recorded as an observation, not treated as a confirmed defect. | Unresolved; manual observation |
-| Searchable fields | Search is by product name. Searching by price or CO₂ rating is not included in the stated catalogue search requirement. | Release brief and API documentation |
-| Price boundaries | Minimum and maximum price values are inclusive. | Product Owner's answers |
-| Combined filters | Search, category and price filters can be applied together, and all active filters must be respected. | Product Owner's answers |
-| Sorting and pagination | Sorting applies to all matching results, not only the visible page. | Product Owner's answers |
-| Equal sort values | Tie-breaking behaviour has not been specified. Tests will verify the primary sort order but will not require a particular order among products with equal values. | Stated assumption; Product Owner did not decide |
-| No results | The application displays a clear message when no products match. | Product Owner's answers |
-| Performance | Search and filtering should complete in approximately two seconds under normal conditions. | Product Owner's answers |
-| Maximum search length | No maximum search length has been specified. No arbitrary maximum will be assumed; representative inputs will be tested and the open requirement documented. | Unresolved; Product Owner did not decide |
-| Mobile and accessibility | Whether these are in scope for this release has not been decided. They are not included in this test execution unless the Product Owner confirms the scope. | Unresolved; Product Owner did not decide |
-| Product count | The displayed count should represent matching results, not only products visible on the current page. Verify against the brief before treating it as a release requirement. | Release brief / stated test assumption |
-| Decimal price precision | Rounding and decimal precision at price-filter boundaries were not clarified. Tests will use exact prices available in the catalogue and will not assume a rounding rule. | Open question identified during QA review |
-| Invalid price range | The exact validation message and behaviour for a minimum greater than the maximum have not been specified. The application should handle the input without crashing or presenting misleading results. | Stated assumption |
+| Area                     | Requirement, clarification or assumption                                                                                                                                                              | Source                                          |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Search matching          | Search is case-insensitive and matches a substring anywhere in the product name.                                                                                                                      | Product Owner's answers                         |
+| Empty search             | Submitting an empty search displays the full product catalogue.                                                                                                                                       | Product Owner's answers                         |
+| Search spaces            | Leading and trailing spaces are ignored.                                                                                                                                                              | Product Owner's answers                         |
+| Special characters       | Special characters are treated as plain text and must not break the application.                                                                                                                      | Product Owner's answers                         |
+| Search input retention   | Whether the submitted search term remains visible in the input has not been specified. It will be recorded as an observation, not treated as a confirmed defect.                                      | Unresolved; manual observation                  |
+| Searchable fields        | Search is by product name. Searching by price or CO₂ rating is not included in the stated catalogue search requirement.                                                                               | Release brief and API documentation             |
+| Price boundaries         | Minimum and maximum price values are inclusive.                                                                                                                                                       | Product Owner's answers                         |
+| Combined filters         | Search, category and price filters can be applied together, and all active filters must be respected.                                                                                                 | Product Owner's answers                         |
+| Sorting and pagination   | Sorting applies to all matching results, not only the visible page.                                                                                                                                   | Product Owner's answers                         |
+| Equal sort values        | Tie-breaking behaviour has not been specified. Tests will verify the primary sort order but will not require a particular order among products with equal values.                                     | Stated assumption; Product Owner did not decide |
+| No results               | The application displays a clear message when no products match.                                                                                                                                      | Product Owner's answers                         |
+| Performance              | Search and filtering should complete in approximately two seconds under normal conditions.                                                                                                            | Product Owner's answers                         |
+| Maximum search length    | No maximum search length has been specified. No arbitrary maximum will be assumed; representative inputs will be tested and the open requirement documented.                                          | Unresolved; Product Owner did not decide        |
+| Mobile and accessibility | Whether these are in scope for this release has not been decided. They are not included in this test execution unless the Product Owner confirms the scope.                                           | Unresolved; Product Owner did not decide        |
+| Product count            | The displayed count should represent matching results, not only products visible on the current page. Verify against the brief before treating it as a release requirement.                           | Release brief / stated test assumption          |
+| Decimal price precision  | Rounding and decimal precision at price-filter boundaries were not clarified. Tests will use exact prices available in the catalogue and will not assume a rounding rule.                             | Open question identified during QA review       |
+| Invalid price range      | The exact validation message and behaviour for a minimum greater than the maximum have not been specified. The application should handle the input without crashing or presenting misleading results. | Stated assumption                               |
 
 ## 4. Risks
 
 Likelihood and impact are initial QA estimates, not measured production statistics. The risks are ranked by their potential effect on the core catalogue experience.
 
-| Rank | Risk | Likelihood | Impact | Planned response |
-|---|---|---|---|---|
-| 1 | Search returns incorrect or irrelevant products. | Medium | High | Test partial-name and case-insensitive search, plus unmatched terms. |
-| 2 | Combined filters return incorrect results or ignore an active filter. | Medium | High | Test search, category and price filters together and verify every returned product satisfies all conditions. |
-| 3 | Price boundaries are handled incorrectly. | Medium | High | Test products at the exact minimum and maximum boundaries. |
-| 4 | Sorting is incorrect or only applies to the current page. | Medium | High | Check sort order across multiple pages where available. |
-| 5 | Category filtering returns products from unrelated categories. | Low | High | Verify returned products against the selected category. |
-| 6 | Product count does not match the filtered results. | Medium | High | Compare the displayed count with the total matching results. |
-| 7 | Search or filtering is too slow. | Medium | Medium | Measure representative operations under normal conditions against the approximately two-second expectation. |
-| 8 | Spaces or special characters cause unexpected search results or break the page. | Medium | Medium | Test leading/trailing whitespace and special-character inputs. |
-| 9 | Empty search fails to restore the full catalogue or the no-results state is unclear. | Medium | Medium | Submit an empty search after a previous search and test a term with no matches. |
-| 10 | Sorting removes or ignores active filters. | Medium | Medium | Sort after applying filters and verify that the matching set remains filtered. |
-| 11 | Equal-value sorting is inconsistent. | Unknown | Low | Verify primary ordering only; document that tie-breaking is unspecified. |
-| 12 | Search input clears after submission unexpectedly. | Medium | Low | Record the behaviour and seek clarification; do not report it as a defect without an agreed expected result. |
+| Rank | Risk                                                                                 | Likelihood | Impact | Planned response                                                                                             |
+| ---- | ------------------------------------------------------------------------------------ | ---------- | ------ | ------------------------------------------------------------------------------------------------------------ |
+| 1    | Search returns incorrect or irrelevant products.                                     | Medium     | High   | Test partial-name and case-insensitive search, plus unmatched terms.                                         |
+| 2    | Combined filters return incorrect results or ignore an active filter.                | Medium     | High   | Test search, category and price filters together and verify every returned product satisfies all conditions. |
+| 3    | Price boundaries are handled incorrectly.                                            | Medium     | High   | Test products at the exact minimum and maximum boundaries.                                                   |
+| 4    | Sorting is incorrect or only applies to the current page.                            | Medium     | High   | Check sort order across multiple pages where available.                                                      |
+| 5    | Category filtering returns products from unrelated categories.                       | Low        | High   | Verify returned products against the selected category.                                                      |
+| 6    | Product count does not match the filtered results.                                   | Medium     | High   | Compare the displayed count with the total matching results.                                                 |
+| 7    | Search or filtering is too slow.                                                     | Medium     | Medium | Measure representative operations under normal conditions against the approximately two-second expectation.  |
+| 8    | Spaces or special characters cause unexpected search results or break the page.      | Medium     | Medium | Test leading/trailing whitespace and special-character inputs.                                               |
+| 9    | Empty search fails to restore the full catalogue or the no-results state is unclear. | Medium     | Medium | Submit an empty search after a previous search and test a term with no matches.                              |
+| 10   | Sorting removes or ignores active filters.                                           | Medium     | Medium | Sort after applying filters and verify that the matching set remains filtered.                               |
+| 11   | Equal-value sorting is inconsistent.                                                 | Unknown    | Low    | Verify primary ordering only; document that tie-breaking is unspecified.                                     |
+| 12   | Search input clears after submission unexpectedly.                                   | Medium     | Low    | Record the behaviour and seek clarification; do not report it as a defect without an agreed expected result. |
 
 ## 5. Test Scenarios
 
@@ -102,11 +108,41 @@ Scenarios are ordered with higher-risk behaviours first. Each expected result id
 
 The initial automation scope is deliberately limited to one UI case and one API case. The remaining scenarios will be run manually or considered for later automation.
 
-| ID | Scenario | Steps | Expected result | Source | Type | Automate? |
-|---|---|---|---|---|---|---|
-| TS-01 | Search using a valid partial product name. | Identify a product currently in the catalogue; enter a substring from its name and submit the search. Inspect the returned product names. | Matching products contain the entered substring in their names, regardless of its position. | Product Owner's answers; API documentation for search support | UI | Yes – first UI automation case; implemented and passed |
-| TS-02 | Search using different letter cases. | Search for the same known term using lowercase and uppercase variants. Compare the result sets. | Both searches return equivalent matching results. | Product Owner's answers | UI + API | No – manual initially |
-| TS-03 | Search using a product name that does not exist. | Enter a distinctive term that is not present in the current catalogue and submit. | No products match, and a clear no-results message is displayed rather than a blank page. | Product Owner's answers | UI | No – manual initially |
+| ID    | Scenario                                         | Steps                                                                                                                                     | Expected result                                                                             | Source                                                        | Type     | Automate?                                              |
+| ----- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | -------- | ------------------------------------------------------ |
+| TS-01 | Search using a valid partial product name.       | Identify a product currently in the catalogue; enter a substring from its name and submit the search. Inspect the returned product names. | Matching products contain the entered substring in their names, regardless of its position. | Product Owner's answers; API documentation for search support | UI       | Yes – first UI automation case; implemented and passed |
+| TS-02 | Search using different letter cases.             | Search for the same known term using lowercase and uppercase variants. Compare the result sets.                                           | Both searches return equivalent matching results.                                           | Product Owner's answers                                       | UI + API | No – manual initially                                  |
+| TS-03 | Search using a product name that does not exist. | Enter a distinctive term that is not present in the current catalogue and submit.                                                         | No products match, and a clear no-results message is displayed rather than a blank page.    | Product Owner's answers                                       | UI       | No – manual initially                                  |
+
+### TS-03 – Search for a Nonexistent Product
+
+**Test Type:** Manual – UI  
+**Execution Status:** PASS
+
+**Test Steps Performed:**
+
+1. Opened https://practicesoftwaretesting.com.
+2. Entered `nonExistentProduct` in the search field.
+3. Clicked the Search button.
+4. Observed the search results.
+
+**Expected Result:**
+The application should return no matching products and display an appropriate no-results message.
+
+**Actual Result:**
+The application displayed:
+
+- `0 products found for 'nonExistentProduct'`
+- `There are no products found.`
+
+No products were displayed.
+
+**Conclusion:** PASS – The actual result matched the expected result.
+
+**Defect Reference:** None. No defect identified.
+
+**Evidence:** `docs/evidence/TS-03-nonexistent-product-search.png`
+![alt text](image.png)
 | TS-04 | Submit an empty search. | Search for a product, clear the search input and submit again. | The full product catalogue is displayed. | Product Owner's answers | UI + API | No – manual initially |
 | TS-05 | Search with leading and trailing spaces. | Enter a valid search term with spaces before and after it. | Spaces are ignored and the same matching products are returned as for the trimmed term. | Product Owner's answers | UI + API | No – manual initially |
 | TS-06 | Search using special characters. | Enter a search term containing special characters and submit. | Characters are treated as plain text; the application does not break or produce an unintended error. | Product Owner's answers | UI | No – manual initially |
@@ -135,12 +171,12 @@ The initial automation scope is deliberately limited to one UI case and one API 
 
 ### Automation execution status
 
-| Test | Automation type | Result | Evidence |
-|---|---|---|---|
-| TS-01 | UI – Playwright | Passed | `tests/search.spec.ts`; individual test run passed |
-| TS-12 | API – Playwright request fixture | Passed | `tests/filters.api.spec.ts`; individual test run passed |
-| Smoke test | UI – Playwright | Passed | `tests/smoke.spec.ts` |
-| Full local suite | Playwright | 3 passed | Full test run: 3 tests passed |
+| Test             | Automation type                  | Result   | Evidence                                                |
+| ---------------- | -------------------------------- | -------- | ------------------------------------------------------- |
+| TS-01            | UI – Playwright                  | Passed   | `tests/search.spec.ts`; individual test run passed      |
+| TS-12            | API – Playwright request fixture | Passed   | `tests/filters.api.spec.ts`; individual test run passed |
+| Smoke test       | UI – Playwright                  | Passed   | `tests/smoke.spec.ts`                                   |
+| Full local suite | Playwright                       | 3 passed | Full test run: 3 tests passed                           |
 
 The automated tests were run independently and then as a complete local suite. The full local suite passed with three tests.
 
